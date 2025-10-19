@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Professional Navbar</title>
+  <style>
+    :root {
+      --home-bg: #0d1b2a;
+      --about-bg: #1b263b;
+      --services-bg: #0077b6;
+      --contact-bg: #023e8a;
+
+      --home-accent: #ffb703;
+      --about-accent: #80ed99;
+      --services-accent: #ffd60a;
+      --contact-accent: #90e0ef;
+
+      --text-light: #ffffff;
+      --accent-color: #ffb703;
+      --transition: all 0.4s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+      min-height: 4000px;
+      background: #0d1b2a;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.3rem 2.5rem;
+      background: var(--home-bg);
+      z-index: 999;
+      transition: all 0.5s ease;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav.shrink {
+      padding: 0.8rem 2rem;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: currentColor;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      animation: shimmer 3s linear infinite;
+      background: linear-gradient(90deg, var(--accent-color), #fff, var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--text-light);
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: inherit;
+        flex-direction: column;
+        width: 200px;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        transition: var(--transition);
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ===== SECTIONS ===== */
+    header, section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.3rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    header.visible, section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #home { background: linear-gradient(135deg, #0d1b2a, #1b263b); }
+    #about { background: linear-gradient(135deg, #1b263b, #415a77); }
+    #services { background: linear-gradient(135deg, #0077b6, #00b4d8); }
+    #contact { background: linear-gradient(135deg, #023e8a, #03045e); }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" data-accent="#ffb703">
+    <div class="logo">BrandName</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <header id="home">Home Section</header>
+  <section id="about">About Section</section>
+  <section id="services">Services Section</section>
+  <section id="contact">Contact Section</section>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const links = document.querySelectorAll(".nav-links a");
+    const sections = document.querySelectorAll("header, section");
+    const navLinks = document.getElementById("navLinks");
+    const hamburger = document.getElementById("hamburger");
+
+    const sectionData = {
+      home: { bg: "var(--home-bg)", accent: "var(--home-accent)" },
+      about: { bg: "var(--about-bg)", accent: "var(--about-accent)" },
+      services: { bg: "var(--services-bg)", accent: "var(--services-accent)" },
+      contact: { bg: "var(--contact-bg)", accent: "var(--contact-accent)" },
+    };
+
+    // Toggle hamburger
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 150;
+
+      // Shrink navbar when scrolling down
+      if (window.scrollY > 100) {
+        navbar.classList.add("shrink");
+      } else {
+        navbar.classList.remove("shrink");
+      }
+
+      // Scrollspy logic
+      sections.forEach((section) => {
+        if (
+          scrollPos >= section.offsetTop &&
+          scrollPos < section.offsetTop + section.offsetHeight
+        ) {
+          const id = section.getAttribute("id");
+          const { bg, accent } = sectionData[id];
+          navbar.style.background = bg;
+          document.documentElement.style.setProperty("--accent-color", accent);
+
+          links.forEach((link) => link.classList.remove("active"));
+          document
+            .querySelector(`.nav-links a[href="#${id}"]`)
+            .classList.add("active");
+        }
+      });
+
+      // Smooth fade in
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.8) {
+          sec.classList.add("visible");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
